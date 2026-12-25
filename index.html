@@ -1599,6 +1599,7 @@
         const lower = msg.toLowerCase();
         if (lower.includes('invalid login credentials')) return 'Email atau password salah.';
         if (lower.includes('email not confirmed')) return 'Email belum dikonfirmasi. Silakan cek inbox atau folder spam Anda.';
+        if (lower.includes('otp_expired') || lower.includes('expired') || lower.includes('link is invalid')) return 'Link konfirmasi email sudah kedaluwarsa atau sudah pernah dipakai. Silakan coba Login, atau daftar ulang / minta kirim ulang link.';
         if (lower.includes('user already registered') || lower.includes('already been registered')) return 'Email sudah terdaftar. Silakan gunakan Login.';
         if (lower.includes('password should be at least')) return 'Password minimal 8 karakter.';
         if (lower.includes('rate limit')) return 'Terlalu banyak percobaan. Silakan tunggu beberapa saat lalu coba lagi.';
@@ -3536,6 +3537,19 @@
       }
 
       async function checkAuthSession() {
+        // Tangkap error redirect konfirmasi email (mis: otp_expired) agar tampil jelas ke user
+        if (window.location.hash && (window.location.hash.includes('error=') || window.location.hash.includes('error_code='))) {
+          const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+          const errDesc = hashParams.get('error_description') || hashParams.get('error_code') || hashParams.get('error');
+          if (errDesc) {
+            openAuthModal('login');
+            showAuthError(translateAuthError(errDesc.replace(/\+/g, ' ')));
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+
         if (USE_SUPABASE && supabaseClient) {
           try {
             const { data } = await supabaseClient.auth.getSession();
@@ -3634,10 +3648,14 @@
         try {
           if (USE_SUPABASE && supabaseClient) {
             if (isSignup) {
+              const signupOptions = { data: { full_name: name } };
+              if (IS_HTTP_ORIGIN) {
+                signupOptions.emailRedirectTo = window.location.origin + window.location.pathname;
+              }
               const { data, error } = await supabaseClient.auth.signUp({
                 email,
                 password,
-                options: { data: { full_name: name } }
+                options: signupOptions
               });
               if (error) {
                 showAuthError(translateAuthError(error));
