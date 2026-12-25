@@ -9,6 +9,6 @@
 // - Pastikan supabase_schema.sql sudah dijalankan agar Row Level Security (RLS) aktif.
 
 window.SAN_CONFIG = {
-  SUPABASE_URL: '',
+  SUPABASE_URL: 'https://zrjqzfcjiukrarbxcfdn.supabase.co',
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyanF6ZmNqaXVrcmFyYnhjZmRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTUyMDEsImV4cCI6MjExMzc3MTIwMX0.sMGAhRwqyY6i2RhNRhtJL_4GY4mvcrcgMdDME9M46P0'
 };
