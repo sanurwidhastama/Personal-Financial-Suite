@@ -1,0 +1,14 @@
+# Database & data pengguna (jangan di-commit ke repository publik)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
