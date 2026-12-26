@@ -2906,6 +2906,7 @@
           document.getElementById('sp-input-date').value = sp.startDate;
           document.getElementById('sp-toggle-today').checked = sp.includeToday;
           document.getElementById('sp-mode-badge').textContent = sp.mode === 'detail' ? 'Mode Rincian Aktif' : 'Mode Cepat';
+
           const isDetail = sp.mode === 'detail';
           const cardQuick = document.getElementById('sp-card-quick');
           const cardDetail = document.getElementById('sp-card-detail');
@@ -2926,12 +2927,12 @@
 
           // 2. Beri highlight halus pada kartu yang sedang aktif
           if (cardDetail) {
-            cardDetail.classList.toggle('opacity-60', !isDetail);
             cardDetail.classList.toggle('ring-1', isDetail);
             cardDetail.classList.toggle('ring-purple-500/40', isDetail);
 
             const detailForm = document.getElementById('sp-add-item-form');
             if (detailForm) {
+              detailForm.classList.toggle('opacity-45', !isDetail);
               detailForm.querySelectorAll('input, select, button').forEach(el => {
                 el.disabled = !isDetail;
                 el.classList.toggle('cursor-not-allowed', !isDetail);
