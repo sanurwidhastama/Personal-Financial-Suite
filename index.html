@@ -493,7 +493,19 @@
 
 <body
   class="bg-slate-50 text-slate-900 dark:bg-[#090c14] dark:text-slate-100 min-h-screen font-sans antialiased flex flex-col">
-
+  <!-- Floating Budget Alert Pop-up (Atas Layar) -->
+  <div id="budget-alert-banner"
+    class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[9999] w-[92%] max-w-md pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 ease-out">
+    <div id="budget-alert-card" class="flex items-start gap-3 px-4 py-3 rounded-2xl border shadow-2xl backdrop-blur-md">
+      <div id="budget-alert-icon" class="shrink-0 mt-0.5 text-base">⚠️</div>
+      <div class="flex-1 min-w-0">
+        <div id="budget-alert-title" class="text-xs font-extrabold tracking-wide"></div>
+        <div id="budget-alert-msg" class="text-[11px] opacity-90 mt-0.5 leading-snug"></div>
+      </div>
+      <button type="button" onclick="hideBudgetAlert()"
+        class="shrink-0 text-xs font-bold opacity-60 hover:opacity-100 px-1 transition">✕</button>
+    </div>
+  </div>
   <!-- Header Fullscreen -->
   <header
     class="sticky top-0 z-40 w-full bg-white/75 dark:bg-[#0b0f1a]/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.06] shadow-sm">
@@ -3150,6 +3162,72 @@
               : '<div class="text-[11px] text-slate-400 text-center py-2">Belum ada riwayat bulan yang tercatat.</div>';
           }
         }
+        // Floating Budget Alert Pop-up (Atas Layar)
+        let _budgetAlertTimer = null;
+        function hideBudgetAlert() {
+          const el = document.getElementById('budget-alert-banner');
+          if (!el) return;
+          el.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+          el.classList.remove('opacity-100', 'translate-y-0');
+          setTimeout(() => el.classList.add('hidden'), 300);
+        }
+
+        function showBudgetAlert(title, message, type = 'warn') {
+          const el = document.getElementById('budget-alert-banner');
+          const card = document.getElementById('budget-alert-card');
+          const icon = document.getElementById('budget-alert-icon');
+          const tEl = document.getElementById('budget-alert-title');
+          const mEl = document.getElementById('budget-alert-msg');
+          if (!el || !card) return;
+
+          const isDanger = type === 'danger';
+          card.className = isDanger
+            ? 'pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-2xl border border-rose-500/40 bg-rose-950/90 text-rose-100 shadow-2xl shadow-rose-500/20 backdrop-blur-md'
+            : 'pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-2xl border border-amber-500/40 bg-amber-950/90 text-amber-100 shadow-2xl shadow-amber-500/20 backdrop-blur-md';
+
+          icon.textContent = isDanger ? '🚨' : '⚠️';
+          tEl.textContent = title;
+          mEl.textContent = message;
+
+          el.classList.remove('hidden', 'opacity-0', '-translate-y-4', 'pointer-events-none');
+          el.classList.add('opacity-100', 'translate-y-0');
+
+          clearTimeout(_budgetAlertTimer);
+          _budgetAlertTimer = setTimeout(hideBudgetAlert, 15000);
+        }
+
+        function checkDailySafeLimitAlert(dateKey) {
+          if (!dateKey) return;
+          const dObj = new Date(dateKey + 'T00:00:00');
+          const y = dObj.getFullYear();
+          const m = dObj.getMonth();
+          const budget = getEffectiveBudget(y, m);
+          if (!budget || budget <= 0) return;
+
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          const safeDaily = budget / daysInMonth;
+          if (safeDaily <= 0) return;
+
+          // Hitung total pengeluaran khusus di tanggal tersebut
+          const dayItems = (state.expenditure.days && state.expenditure.days[dateKey] && state.expenditure.days[dateKey].items) || [];
+          const dayTotal = dayItems.reduce((sum, it) => sum + (Number(it.amount) || 0), 0);
+          const pct = (dayTotal / safeDaily) * 100;
+
+          if (pct >= 100) {
+            const over = dayTotal - safeDaily;
+            showBudgetAlert(
+              'Melebihi Batas Aman Harian!',
+              `Total hari ini ${formatRp(dayTotal)} (lewat ${formatRp(over)} dari batas ${formatRp(safeDaily)}/hari). Rem jajan besok biar tetap aman sampai akhir bulan.`,
+              'danger'
+            );
+          } else if (pct >= 80) {
+            showBudgetAlert(
+              'Mendekati Batas Aman Harian',
+              `Pengeluaran hari ini sudah ${formatRp(dayTotal)} (${Math.round(pct)}% dari batas aman ${formatRp(safeDaily)}/hari).`,
+              'warn'
+            );
+          }
+        }
         // ==================== RENDER EXPENDITURE ====================
         let exHoverIdx = -1;
         function updateExKPIsAndZones() {
@@ -3640,6 +3718,7 @@
               state.expenditure.days[dk].items.push({ id: String(Date.now()) + Math.random().toString(16).slice(2, 5), name, amount, category });
               state.expenditure.days[dk].checked = true;
               saveState('Pengeluaran ditambahkan'); renderAll();
+              checkDailySafeLimitAlert(dk);
             });
           });
           wrap.querySelectorAll('[data-ex-del-id]').forEach(btn => {
