@@ -1770,17 +1770,16 @@
       }
 
       // Spotlight Shine teroptimasi: hanya update kartu yang sedang terlihat
-      function bindGlassSpotlight() {
-        document.addEventListener('mousemove', (e) => {
-          const cards = document.querySelectorAll('.elegant-card, .glass-card');
-          for (let i = 0; i < cards.length; i++) {
-            const card = cards[i];
-            if (card.offsetParent === null) continue;
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-          }
-        }, { passive: true });
+      function bindMarqueeTextShine() {
+        document.querySelectorAll('.san-shine-item').forEach(item => {
+          item.addEventListener('mousemove', (e) => {
+            item.querySelectorAll('.san-title-wrap, .san-subtitle-wrap').forEach(wrap => {
+              const rect = wrap.getBoundingClientRect();
+              wrap.style.setProperty('--tx', `${e.clientX - rect.left}px`);
+              wrap.style.setProperty('--ty', `${e.clientY - rect.top}px`);
+            });
+          });
+        });
       }
 
       function bindGlassSpotlight() {
