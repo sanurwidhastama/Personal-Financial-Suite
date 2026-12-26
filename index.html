@@ -2906,7 +2906,6 @@
           document.getElementById('sp-input-date').value = sp.startDate;
           document.getElementById('sp-toggle-today').checked = sp.includeToday;
           document.getElementById('sp-mode-badge').textContent = sp.mode === 'detail' ? 'Mode Rincian Aktif' : 'Mode Cepat';
-          document.getElementById('sp-btn-toggle-mode').textContent = sp.mode === 'detail' ? 'Gunakan Mode Cepat' : 'Gunakan Mode Rincian';
           const isDetail = sp.mode === 'detail';
           const cardQuick = document.getElementById('sp-card-quick');
           const cardDetail = document.getElementById('sp-card-detail');
@@ -2930,6 +2929,19 @@
             cardDetail.classList.toggle('opacity-60', !isDetail);
             cardDetail.classList.toggle('ring-1', isDetail);
             cardDetail.classList.toggle('ring-purple-500/40', isDetail);
+
+            const detailForm = document.getElementById('sp-add-item-form');
+            if (detailForm) {
+              detailForm.querySelectorAll('input, select, button').forEach(el => {
+                el.disabled = !isDetail;
+                el.classList.toggle('cursor-not-allowed', !isDetail);
+              });
+            }
+
+            document.querySelectorAll('[data-sp-rename], [data-sp-del]').forEach(el => {
+              el.disabled = !isDetail;
+              el.classList.toggle('cursor-not-allowed', !isDetail);
+            });
           }
 
           // 3. Ubah warna badge supaya langsung kelihatan bedanya
@@ -2938,6 +2950,15 @@
             modeBadge.className = isDetail
               ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400'
               : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
+          }
+
+          // 4. Ubah warna tombol switch mode saat Mode Rincian aktif
+          const toggleModeBtn = document.getElementById('sp-btn-toggle-mode');
+          if (toggleModeBtn) {
+            toggleModeBtn.textContent = isDetail ? 'Gunakan Mode Cepat' : 'Gunakan Mode Rincian';
+            toggleModeBtn.className = isDetail
+              ? 'px-3 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white shadow-md shadow-purple-500/25 ring-1 ring-white/20 hover:opacity-95 transition'
+              : 'px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b0e17] text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition';
           }
           document.getElementById('sp-savings-source').value = sp.savingsSource;
 
