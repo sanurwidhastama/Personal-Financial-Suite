@@ -1457,7 +1457,7 @@
             <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2">
               <div class="flex items-center justify-between">
                 <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100">Riwayat Surplus per Bulan</h3>
-                <span class="text-[10px] font-medium text-slate-400">Otomatis dari 6 bulan terakhir</span>
+                <span class="text-[10px] font-medium text-slate-400">Otomatis dari 3 bulan terakhir</span>
               </div>
               <div id="sp-surplus-history" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
             </div>
@@ -3109,13 +3109,13 @@
             ctx.beginPath(); pts.forEach((v, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v)));
             ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.stroke();
           }
-          // Render Riwayat Rekap Surplus per Bulan (6 bulan terakhir)
+          // Render Riwayat Rekap Surplus per Bulan (3 bulan terakhir)
           const histEl = document.getElementById('sp-surplus-history');
           if (histEl) {
             const rows = [];
             const refYear = state.expenditure.selectedYear;
             const refMonth = state.expenditure.selectedMonth;
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 3; i++) {
               const dRef = new Date(refYear, refMonth - i, 1);
               const yRef = dRef.getFullYear();
               const mRef = dRef.getMonth();
