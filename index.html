@@ -1454,6 +1454,13 @@
             </form>
 
             <div id="sp-sav-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1"></div>
+            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100">Riwayat Surplus per Bulan</h3>
+                <span class="text-[10px] font-medium text-slate-400">Otomatis dari 6 bulan terakhir</span>
+              </div>
+              <div id="sp-surplus-history" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -3102,8 +3109,47 @@
             ctx.beginPath(); pts.forEach((v, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v)));
             ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.stroke();
           }
-        }
+          // Render Riwayat Rekap Surplus per Bulan (6 bulan terakhir)
+          const histEl = document.getElementById('sp-surplus-history');
+          if (histEl) {
+            const rows = [];
+            const refYear = state.expenditure.selectedYear;
+            const refMonth = state.expenditure.selectedMonth;
+            for (let i = 0; i < 6; i++) {
+              const dRef = new Date(refYear, refMonth - i, 1);
+              const yRef = dRef.getFullYear();
+              const mRef = dRef.getMonth();
+              const mTotals = getExMonthTotals(yRef, mRef);
+              const mBudget = getEffectiveBudget(yRef, mRef);
+              const isCurr = (i === 0);
+              if (!mTotals.hasAnyData && !isCurr) continue;
 
+              const diff = state.spending.savingsSource === 'expenditure'
+                ? mBudget - mTotals.total
+                : (Number(state.spending.budget) || 0) - getSpendingProjectionForMonth(yRef, mRef);
+
+              const isSurplus = diff >= 0;
+              const statusText = isSurplus ? 'Surplus' : 'Defisit';
+              const badgeCls = isSurplus
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                : 'bg-rose-500/15 text-rose-500';
+              const valCls = isSurplus ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500';
+
+              rows.push(`
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/80 dark:bg-[#0b0e17]/80 border border-slate-200/70 dark:border-white/[0.06] text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">${MONTH_NAMES[mRef]} ${yRef}</span>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${badgeCls}">${statusText}</span>
+                </div>
+                <span class="font-extrabold ${valCls} shrink-0">${isSurplus ? '+' : '-'}${formatRp(Math.abs(diff))}</span>
+              </div>
+            `);
+            }
+            histEl.innerHTML = rows.length > 0
+              ? rows.join('')
+              : '<div class="text-[11px] text-slate-400 text-center py-2">Belum ada riwayat bulan yang tercatat.</div>';
+          }
+        }
         // ==================== RENDER EXPENDITURE ====================
         let exHoverIdx = -1;
         function updateExKPIsAndZones() {
