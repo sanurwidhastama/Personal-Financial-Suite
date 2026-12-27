@@ -268,11 +268,11 @@
     /* Marquee Brand Interaktif — True Seamless Infinite Loop Tanpa Putus */
     @keyframes sanMarqueeScroll {
       0% {
-        transform: translate3d(0, 0, 0);
+        transform: translateX(0);
       }
 
       100% {
-        transform: translate3d(-50%, 0, 0);
+        transform: translateX(-100%);
       }
     }
 
@@ -287,7 +287,20 @@
     .san-marquee-track {
       display: flex;
       flex-wrap: nowrap;
-      width: max-content;
+      width: 100%;
+      overflow: hidden;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .san-marquee-group {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      min-width: 100%;
+      justify-content: space-around;
+      align-items: center;
       gap: 0;
       margin: 0;
       padding: 0;
@@ -295,17 +308,7 @@
       will-change: transform;
     }
 
-    .san-marquee-group {
-      display: flex;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
-      align-items: center;
-      gap: 0;
-      margin: 0;
-      padding: 0;
-    }
-
-    .san-marquee-viewport:hover .san-marquee-track {
+    .san-marquee-viewport:hover .san-marquee-group {
       animation-play-state: paused;
     }
 
@@ -712,6 +715,217 @@
               class="px-5 py-3 rounded-2xl text-sm font-bold border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 transition">
               Atur Proyeksi
             </button>
+          </div>
+        </div>
+      </div>
+      <!-- Konten Marquee Brand Interaktif — Full Width dari sisi paling kiri ke kanan -->
+      <div class="w-full py-2 overflow-hidden flex items-center justify-center">
+        <div class="san-marquee-viewport w-full overflow-hidden select-none">
+          <div class="san-marquee-track">
+            <!-- Grup 1 -->
+            <div class="san-marquee-group">
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+            </div>
+            <!-- Grup 2 (identik untuk seamless infinite loop) -->
+            <div class="san-marquee-group">
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1590,84 +1804,128 @@
                   <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
             </div>
             <!-- Grup 2 (identik untuk seamless infinite loop) -->
-            <div class="san-marquee-group" aria-hidden="true">
+            <div class="san-marquee-group">
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
               <div class="san-shine-item">
                 <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
                   <span class="san-title-base">SAN SOLUTIONS</span>
-                  <span class="san-title-shine">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
                 </div>
                 <div
                   class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
                   <span>Personal Financial Suite</span>
-                  <span class="san-subtitle-shine">Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
+                </div>
+              </div>
+              <div class="san-shine-item">
+                <div class="san-title-wrap text-sm sm:text-base font-extrabold tracking-tight">
+                  <span class="san-title-base">SAN SOLUTIONS</span>
+                  <span class="san-title-shine" aria-hidden="true">SAN SOLUTIONS</span>
+                </div>
+                <div
+                  class="san-subtitle-wrap text-[9px] font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-white/85">
+                  <span>Personal Financial Suite</span>
+                  <span class="san-subtitle-shine" aria-hidden="true">Personal Financial Suite</span>
                 </div>
               </div>
             </div>
