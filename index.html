@@ -42,6 +42,44 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <style>
+    .logo-shine-mask {
+      position: relative;
+      display: inline-block;
+      /* Memotong kilau agar mengikuti bentuk transparan dari favicon.svg */
+      -webkit-mask-image: url('./favicon.svg?v=2');
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-image: url('./favicon.svg?v=2');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+    }
+
+    .logo-shine-mask::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.75) 50%,
+          transparent 80%);
+      transform: translateX(-120%);
+      animation: logoShineLoop 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes logoShineLoop {
+      0% {
+        transform: translateX(-120%);
+      }
+
+      45%,
+      100% {
+        transform: translateX(120%);
+      }
+    }
+
     * {
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -512,7 +550,9 @@
       <!-- Brand (Klik untuk kembali ke Halaman Utama) -->
       <button type="button" id="nav-logo-home" title="Kembali ke Halaman Utama"
         class="flex items-center gap-3.5 text-left rounded-2xl p-1 -m-1 hover:bg-slate-100/70 dark:hover:bg-white/[0.04] transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
-        <img src="./favicon.svg?v=2" alt="SAN SOLUTIONS" class="w-11 h-11 rounded-2xl object-contain shadow-lg" />
+        <div class="logo-shine-mask w-11 h-11 shrink-0 relative">
+          <img src="./favicon.svg?v=2" alt="SAN SOLUTIONS" class="w-full h-full object-contain" />
+        </div>
         <div>
           <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
             SAN <span
@@ -522,7 +562,6 @@
             Financial Suite</div>
         </div>
       </button>
-
       <!-- Menu Navigasi Tengah (DASHBOARD, SPENDING, EXPENDITURE) -->
       <nav
         class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.07]">
