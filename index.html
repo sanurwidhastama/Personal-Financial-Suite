@@ -4018,8 +4018,14 @@
           state.expenditure.selectedYear = TODAY.year;
           state.expenditure.selectedMonth = TODAY.month;
           state.expenditure.selectedDay = TODAY.key;
+          state.expenditure.filter = 'all';
           state.expenditure.expandedDay = TODAY.key;
-          saveState(); renderAll();
+          saveState();
+          renderAll();
+          setTimeout(() => {
+            const card = document.getElementById(`ex-day-card-${TODAY.key}`);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 60);
         });
         document.getElementById('ex-cal-jump-btn')?.addEventListener('click', () => {
           const dk = state.expenditure.selectedDay || getDayKey(state.expenditure.selectedYear, state.expenditure.selectedMonth, 1);
