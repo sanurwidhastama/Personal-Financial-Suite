@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="sanGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="50%" stop-color="#9333ea"/>
-      <stop offset="100%" stop-color="#c026d3"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#sanGrad)"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
-  <g transform="translate(12,12) scale(1.6667)" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-    <path d="M2 17l10 5 10-5"/>
-    <path d="M2 12l10 5 10-5"/>
-  </g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 128 128" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Artboard1" transform="matrix(0.101773,0,0,0.131442,3.373013,27.821557)">
+        <rect x="-33.143" y="-211.664" width="1257.702" height="973.812" style="fill:none;"/>
+        <g transform="matrix(0.993168,0,0,0.993168,4.069999,1.880508)">
+            <path d="M591.212,-136.997L682.4,-153.105L1174.8,67.013L1200.464,109.666L669.247,-105.404L910.559,503.377L834.071,472.41L591.212,-136.997ZM104.928,-36.891L196.116,-52.999L688.741,167.219L704.067,205.678L182.963,-5.297L424.275,603.483L347.787,572.516L104.928,-36.891ZM995.301,603.483L502.677,383.265L487.35,344.806L1008.454,555.782L767.142,-52.999L843.63,-22.032L1086.489,587.375L995.301,603.483ZM522.171,655.888L280.859,47.107L357.346,78.074L600.205,687.481L509.018,703.589L16.618,483.472L-9.046,440.818L522.171,655.888Z" style="fill:url(#_Linear1);"/>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-981.561026,-624.265643,806.254949,-760.001319,1086.48917,587.374908)"><stop offset="0" style="stop-color:rgb(127,86,240);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(188,84,244);stop-opacity:1"/></linearGradient>
+    </defs>
 </svg>
