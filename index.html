@@ -1968,213 +1968,219 @@
               class="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"></select>
           </div>
           <button type="button" id="ex-btn-jump-today"
-            class="px-3 py-1.5 text-xs font-bold rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-100 transition">
+            class="px-4 py-2 text-xs font-semibold rounded-xl text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 hover:from-indigo-500 hover:via-violet-500 hover:to-purple-500 shadow-lg shadow-indigo-500/25 transition-all active:scale-95 cursor-pointer"">
             Lompat ke Hari Ini
           </button>
         </div>
       </div>
 
       <!-- KPI Expenditure (4 Kolom Sejajar) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
-          class="glass-card text-white rounded-2xl p-5 shadow-xl shadow-indigo-500/20 ring-1 ring-white/15 flex flex-col justify-between"
-          style="background: linear-gradient(135deg, rgba(79,70,229,0.92), rgba(124,58,237,0.90), rgba(109,40,217,0.92));">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Pengeluaran</span>
-          <div id="ex-kpi-total" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">Rp0</div>
-          <p id="ex-kpi-items" class="text-xs text-indigo-100/90 mt-2">0 item pengeluaran tercatat</p>
-        </div>
-
-        <div
-          class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sisa
-              Budget</span>
-            <span id="ex-kpi-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full">Aman</span>
-          </div>
-          <div id="ex-kpi-remaining" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Rp0</div>
-          <div class="mt-2 space-y-1.5">
-            <div class="relative">
-              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">Rp</span>
-              <input type="text" inputmode="numeric" id="ex-input-budget" placeholder="Limit bulanan"
-                class="w-full pl-7 pr-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b0e17] text-slate-900 dark:text-white focus:outline-none" />
+      <div class=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="glass-card text-white rounded-2xl p-5 shadow-xl shadow-indigo-500/20 ring-1 ring-white/15 flex flex-col justify-between"
+              style="background: linear-gradient(135deg, rgba(79,70,229,0.92), rgba(124,58,237,0.90), rgba(109,40,217,0.92));">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Total Pengeluaran</span>
+              <div id="ex-kpi-total" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">Rp0</div>
+              <p id="ex-kpi-items" class="text-xs text-indigo-100/90 mt-2">0 item pengeluaran tercatat</p>
             </div>
-            <label
-              class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
-              <span class="flex items-center gap-1.5"><input type="checkbox" id="ex-toggle-sync"
-                  class="rounded accent-indigo-600" /> Auto-sinkron SPENDING</span>
-              <span id="ex-sync-status" class="font-bold text-indigo-500">Terhubung</span>
-            </label>
-          </div>
-        </div>
 
-        <div
-          class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progres
-              Checklist</span>
-            <span id="ex-kpi-pct" class="text-xs font-bold text-emerald-500">0%</span>
-          </div>
-          <div class="flex items-baseline gap-1.5 mt-2">
-            <span id="ex-kpi-checked" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</span>
-            <span id="ex-kpi-days-total" class="text-xs text-slate-500 dark:text-slate-400">/ 31 hari</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 dark:bg-[#0b0e17] rounded-full overflow-hidden mt-3">
-            <div id="ex-kpi-bar"
-              class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
-              style="width:0%"></div>
-          </div>
-        </div>
-
-        <div
-          class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rata-rata /
-            Hari</span>
-          <div id="ex-kpi-avg" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Rp0</div>
-          <p id="ex-kpi-active" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Dari 0 hari aktif/diceklis</p>
-        </div>
-      </div>
-
-      <!-- Zona Aman / Peringatan & Tips -->
-      <div id="ex-zone-card" class="elegant-card rounded-2xl border border-slate-200 dark:border-[#1f273d] p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="ex-zone-pill"
-                class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">ZONA
-                AMAN</span>
-              <span id="ex-zone-meta" class="text-xs text-slate-500 dark:text-slate-400">Terpakai 0%</span>
+            <div
+              class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sisa
+                  Budget</span>
+                <span id="ex-kpi-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full">Aman</span>
+              </div>
+              <div id="ex-kpi-remaining" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Rp0</div>
+              <div class="mt-2 space-y-1.5">
+                <div class="relative">
+                  <span
+                    class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">Rp</span>
+                  <input type="text" inputmode="numeric" id="ex-input-budget" placeholder="Limit bulanan"
+                    class="w-full pl-7 pr-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b0e17] text-slate-900 dark:text-white focus:outline-none" />
+                </div>
+                <label
+                  class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
+                  <span class="flex items-center gap-1.5"><input type="checkbox" id="ex-toggle-sync"
+                      class="rounded accent-indigo-600" /> Auto-sinkron SPENDING</span>
+                  <span id="ex-sync-status" class="font-bold text-indigo-500">Terhubung</span>
+                </label>
+              </div>
             </div>
-            <h3 id="ex-zone-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-1">
-              Pengeluaranmu Terkendali</h3>
-            <p id="ex-zone-desc" class="text-xs text-slate-500 dark:text-slate-400">-</p>
+
+            <div
+              class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progres
+                  Checklist</span>
+                <span id="ex-kpi-pct" class="text-xs font-bold text-emerald-500">0%</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mt-2">
+                <span id="ex-kpi-checked" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</span>
+                <span id="ex-kpi-days-total" class="text-xs text-slate-500 dark:text-slate-400">/ 31 hari</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-[#0b0e17] rounded-full overflow-hidden mt-3">
+                <div id="ex-kpi-bar"
+                  class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+                  style="width:0%"></div>
+              </div>
+            </div>
+
+            <div
+              class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rata-rata
+                /
+                Hari</span>
+              <div id="ex-kpi-avg" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Rp0</div>
+              <p id="ex-kpi-active" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Dari 0 hari aktif/diceklis
+              </p>
+            </div>
+        </div>
+
+        <!-- Zona Aman / Peringatan & Tips -->
+        <div id="ex-zone-card" class="elegant-card rounded-2xl border border-slate-200 dark:border-[#1f273d] p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="ex-zone-pill"
+                  class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">ZONA
+                  AMAN</span>
+                <span id="ex-zone-meta" class="text-xs text-slate-500 dark:text-slate-400">Terpakai 0%</span>
+              </div>
+              <h3 id="ex-zone-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-1">
+                Pengeluaranmu Terkendali</h3>
+              <p id="ex-zone-desc" class="text-xs text-slate-500 dark:text-slate-400">-</p>
+            </div>
+            <div
+              class="px-4 py-2.5 rounded-xl bg-slate-50/80 dark:bg-[#0b0e17]/80 border border-slate-200/70 dark:border-white/[0.06] text-right shrink-0">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Batas Aman / Hari</div>
+              <div id="ex-zone-daily" class="text-lg font-extrabold text-emerald-500">Rp0/hari</div>
+            </div>
+          </div>
+          <div id="ex-zone-tips"
+            class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+          </div>
+        </div>
+
+        <!-- Grafik & Perbandingan Performa -->
+        <div class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5">
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Grafik & Perbandingan Performa</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Arahkan kursor atau sentuh grafik untuk melihat
+                detail yang mengikuti kursor.</p>
+            </div>
+            <div
+              class="inline-flex rounded-xl bg-slate-100 dark:bg-[#0b0e17] p-1 border border-slate-200 dark:border-white/10">
+              <button type="button" data-ex-chart="cumulative"
+                class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Kumulatif & Sisa</button>
+              <button type="button" data-ex-chart="daily"
+                class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Harian</button>
+              <button type="button" data-ex-chart="monthly"
+                class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Antar Bulan</button>
+            </div>
           </div>
           <div
-            class="px-4 py-2.5 rounded-xl bg-slate-50/80 dark:bg-[#0b0e17]/80 border border-slate-200/70 dark:border-white/[0.06] text-right shrink-0">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Batas Aman / Hari</div>
-            <div id="ex-zone-daily" class="text-lg font-extrabold text-emerald-500">Rp0/hari</div>
+            class="relative w-full h-64 sm:h-72 mt-4 rounded-2xl bg-slate-50/70 dark:bg-[#090c14]/80 border border-slate-200/70 dark:border-white/[0.06] overflow-hidden">
+            <canvas id="ex-chart-canvas"></canvas>
+            <div id="ex-chart-tooltip"
+              class="hidden pointer-events-none absolute z-20 min-w-[180px] rounded-xl bg-slate-900/95 text-white border border-white/15 px-3 py-2 shadow-2xl text-xs">
+              <div id="ex-tt-title" class="font-bold text-slate-100 border-b border-white/10 pb-1 mb-1">Tanggal</div>
+              <div id="ex-tt-body" class="space-y-0.5"></div>
+            </div>
           </div>
         </div>
-        <div id="ex-zone-tips" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-        </div>
-      </div>
 
-      <!-- Grafik & Perbandingan Performa -->
-      <div class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5">
-        <div
-          class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Grafik & Perbandingan Performa</h2>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Arahkan kursor atau sentuh grafik untuk melihat
-              detail yang mengikuti kursor.</p>
+        <!-- Kalender & Detail Tanggal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Kalender Pengeluaran</h2>
+              <span id="ex-cal-badge"
+                class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-300">Desember
+                2026</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold uppercase text-slate-400 mb-2">
+              <div>Sen</div>
+              <div>Sel</div>
+              <div>Rab</div>
+              <div>Kam</div>
+              <div>Jum</div>
+              <div>Sab</div>
+              <div>Min</div>
+            </div>
+            <div id="ex-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
           </div>
           <div
-            class="inline-flex rounded-xl bg-slate-100 dark:bg-[#0b0e17] p-1 border border-slate-200 dark:border-white/10">
-            <button type="button" data-ex-chart="cumulative"
-              class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Kumulatif & Sisa</button>
-            <button type="button" data-ex-chart="daily"
-              class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Harian</button>
-            <button type="button" data-ex-chart="monthly"
-              class="ex-chart-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition">Antar Bulan</button>
-          </div>
-        </div>
-        <div
-          class="relative w-full h-64 sm:h-72 mt-4 rounded-2xl bg-slate-50/70 dark:bg-[#090c14]/80 border border-slate-200/70 dark:border-white/[0.06] overflow-hidden">
-          <canvas id="ex-chart-canvas"></canvas>
-          <div id="ex-chart-tooltip"
-            class="hidden pointer-events-none absolute z-20 min-w-[180px] rounded-xl bg-slate-900/95 text-white border border-white/15 px-3 py-2 shadow-2xl text-xs">
-            <div id="ex-tt-title" class="font-bold text-slate-100 border-b border-white/10 pb-1 mb-1">Tanggal</div>
-            <div id="ex-tt-body" class="space-y-0.5"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kalender & Detail Tanggal -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-8 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Kalender Pengeluaran</h2>
-            <span id="ex-cal-badge"
-              class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-300">Desember
-              2026</span>
-          </div>
-          <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold uppercase text-slate-400 mb-2">
-            <div>Sen</div>
-            <div>Sel</div>
-            <div>Rab</div>
-            <div>Kam</div>
-            <div>Jum</div>
-            <div>Sab</div>
-            <div>Min</div>
-          </div>
-          <div id="ex-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
-        </div>
-        <div
-          class="lg:col-span-4 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 id="ex-cal-detail-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">-</h3>
-              <div id="ex-cal-detail-total" class="text-lg font-extrabold text-indigo-500">Rp0</div>
+            class="lg:col-span-4 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 id="ex-cal-detail-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">-</h3>
+                <div id="ex-cal-detail-total" class="text-lg font-extrabold text-indigo-500">Rp0</div>
+              </div>
+              <span id="ex-cal-detail-status"
+                class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500">Belum</span>
             </div>
-            <span id="ex-cal-detail-status"
-              class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500">Belum</span>
+            <div id="ex-cal-detail-items" class="space-y-2 max-h-60 overflow-y-auto pr-1 flex-1"></div>
+            <button type="button" id="ex-cal-jump-btn"
+              class="w-full mt-auto py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>Buka & Edit Tanggal Ini</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
           </div>
-          <div id="ex-cal-detail-items" class="space-y-2 max-h-60 overflow-y-auto pr-1 flex-1"></div>
-          <button type="button" id="ex-cal-jump-btn"
-            class="w-full mt-auto py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center justify-center gap-1.5">
-            <span>Buka & Edit Tanggal Ini</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Filter & Daftar Harian -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div
-          class="lg:col-span-8 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-ex-filter="all"
-                class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Semua Hari</button>
-              <button type="button" data-ex-filter="checked"
-                class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Sudah
-                Diceklis</button>
-              <button type="button" data-ex-filter="unchecked"
-                class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Belum
-                Diceklis</button>
-              <button type="button" data-ex-filter="has-expense"
-                class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Ada
-                Pengeluaran</button>
-            </div>
-            <span id="ex-days-count-badge"
-              class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300">31
-              hari</span>
-          </div>
-          <div id="ex-days-container" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1.5"></div>
         </div>
 
-        <div
-          class="lg:col-span-4 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Catatan
-                Harian</span>
-              <h3 id="ex-note-date-title" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">-</h3>
+        <!-- Filter & Daftar Harian -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div
+            class="lg:col-span-8 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-ex-filter="all"
+                  class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Semua
+                  Hari</button>
+                <button type="button" data-ex-filter="checked"
+                  class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Sudah
+                  Diceklis</button>
+                <button type="button" data-ex-filter="unchecked"
+                  class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Belum
+                  Diceklis</button>
+                <button type="button" data-ex-filter="has-expense"
+                  class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Ada
+                  Pengeluaran</button>
+              </div>
+              <span id="ex-days-count-badge"
+                class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300">31
+                hari</span>
             </div>
-            <span id="ex-note-save-status"
-              class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">Kosong</span>
+            <div id="ex-days-container" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1.5"></div>
           </div>
-          <textarea id="ex-selected-note"
-            placeholder="Tulis catatan, pengingat, atau evaluasi pengeluaran untuk tanggal yang dipilih..."
-            class="flex-1 min-h-[260px] w-full px-3.5 py-3 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0b0e17]/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none leading-relaxed"></textarea>
-          <p class="text-[11px] text-slate-400 dark:text-slate-500">
-            Catatan tersimpan otomatis & terhubung dengan tanggal yang dipilih di kalender maupun daftar hari.
-          </p>
+
+          <div
+            class="lg:col-span-4 elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span
+                  class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Catatan
+                  Harian</span>
+                <h3 id="ex-note-date-title" class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">-</h3>
+              </div>
+              <span id="ex-note-save-status"
+                class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">Kosong</span>
+            </div>
+            <textarea id="ex-selected-note"
+              placeholder="Tulis catatan, pengingat, atau evaluasi pengeluaran untuk tanggal yang dipilih..."
+              class="flex-1 min-h-[260px] w-full px-3.5 py-3 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0b0e17]/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none leading-relaxed"></textarea>
+            <p class="text-[11px] text-slate-400 dark:text-slate-500">
+              Catatan tersimpan otomatis & terhubung dengan tanggal yang dipilih di kalender maupun daftar hari.
+            </p>
+          </div>
         </div>
-      </div>
     </section>
   </main>
 
