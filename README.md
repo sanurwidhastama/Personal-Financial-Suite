@@ -38,7 +38,9 @@ Aplikasi ini dapat langsung digunakan tanpa instalasi melalui [Live Demo di GitH
 1. **Unduh atau clone repositori:**
    ```bash
    git clone [https://github.com/sanurwidhastama/personal-financial-suite.git](https://github.com/sanurwidhastama/personal-financial-suite.git)
-
+   ```
+2. **Buka folder proyek** dan sesuaikan pengaturan pada file `config.js` apabila ingin menghubungkannya ke proyek Supabase milikmu (jalankan `supabase_schema.sql` di SQL Editor Supabase jika menggunakan database cloud).
+3. **Jalankan melalui Live Server** (misalnya ekstensi Live Server di Visual Studio Code) agar fitur PWA dan Service Worker dapat berjalan dengan baik.
 
 ## Riwayat Pembaruan (Changelog)
 
@@ -48,5 +50,8 @@ Aplikasi ini dapat langsung digunakan tanpa instalasi melalui [Live Demo di GitH
 * Fitur lengkap tab **Spending**, **Expenditure** (Mode Cepat & Mode Rincian), dan **Dashboard**.
 * Integrasi skema database **Supabase** (`supabase_schema.sql`) serta dukungan `localStorage`.
 
+---
 
-   Dikembangkan oleh Sanur Widhastama — Instagram (@sanurkang)
+## Pengembang
+
+Dikembangkan oleh **Sanur Widhastama** — [Instagram (@sanurkang)](https://instagram.com/sanurkang)
