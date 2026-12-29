@@ -1,61 +1,52 @@
-# SAN SOLUTIONS — Personal Financial Suite
+# SAN SOLUTIONS — Personal Financial Suite (PFS)
 
-Aplikasi web manajemen keuangan untuk memantau budget bulanan, membuat proyeksi pengeluaran, mencatat realisasi harian, dan melacak tabungan secara real-time di desktop maupun ponsel.
+**SAN SOLUTIONS — Personal Financial Suite (PFS)** adalah aplikasi web progresif (PWA) yang dirancang untuk membantu pengguna merencanakan anggaran bulanan, mencatat pengeluaran harian, dan memantau perkembangan tabungan dalam satu dasbor yang praktis dan responsif.
 
-## Struktur File
+**Akses Langsung:** [sanurwidhastama.github.io/Personal-Financial-Suite](https://sanurwidhastama.github.io/Personal-Financial-Suite/)
 
-- `index.html` — Entry point untuk **GitHub Pages** (sinkron dengan file HTML utama)
-- `San Solutions Personal Financial Suite.html` — File frontend utama (HTML + Tailwind CSS + JavaScript)
-- `config.js` — Tempat mengisi `SUPABASE_URL` dan `SUPABASE_ANON_KEY`
-- `supabase_schema.sql` — Skema PostgreSQL + **Row Level Security (RLS)** untuk Supabase
-- `server.py` & `schema.sql` — *(Opsional)* Alternatif backend self-hosted (Python 3 stdlib + SQLite)
+## Tujuan Proyek
 
----
+Proyek ini dibuat untuk memberikan solusi pencatatan keuangan pribadi yang ringan, mudah diakses di berbagai perangkat (desktop maupun ponsel), dan fokus pada pengendalian arus kas harian. Dengan memisahkan perencanaan anggaran, pencatatan transaksi, dan analisis performa, pengguna dapat menjaga pengeluaran tetap berada di batas aman setiap harinya.
 
-## Panduan Deploy Gratis (Supabase + GitHub Pages)
+## Fitur Utama
 
-Anda **tidak perlu install Python** di komputer untuk cara ini.
+* **Perencanaan Anggaran (Spending):** Mengatur alokasi anggaran bulanan berdasarkan kategori, lengkap dengan kalkulator proyeksi dan batas aman pengeluaran harian.
+* **Pencatatan Harian (Expenditure):** Mencatat pengeluaran sehari-hari dengan dukungan **Mode Cepat** dan **Mode Rincian**, filter transaksi (termasuk filter catatan), kalender indikator kategori, serta panel catatan harian.
+* **Dasbor & Analisis (Dashboard):** Menampilkan ringkasan mingguan, grafik alokasi anggaran, tren tabungan, perbandingan performa antarbulan, serta riwayat surplus bulanan.
+* **Peringatan Batas Aman:** Notifikasi otomatis di bagian atas layar ketika pengeluaran harian mendekati atau melewati batas aman yang telah ditetapkan.
+* **Dukungan PWA & Tema:** Dapat dipasang di layar utama perangkat layaknya aplikasi bawaan, mendukung mode terang dan gelap (Light/Dark Mode), serta tetap menjaga sesi pengguna hingga keluar secara manual.
 
-### Langkah 1 — Siapkan Supabase
-1. Buat akun & project baru gratis di [supabase.com](https://supabase.com).
-2. Buka menu **SQL Editor → New query**, paste seluruh isi [supabase_schema.sql](supabase_schema.sql), lalu klik **Run**.
-3. Buka **Project Settings → API**, lalu salin:
-   - **Project URL** (contoh: `https://xxxxx.supabase.co`)
-   - **anon / publishable key** *(JANGAN pernah pakai `service_role` key di frontend!)*
-4. *(Opsional untuk testing cepat)* Di **Authentication → Providers → Email**, Anda bisa mematikan sementara **Confirm email** agar user baru bisa langsung login tanpa verifikasi email.
+## Teknologi yang Digunakan
 
-### Langkah 2 — Isi `config.js`
-Buka file `config.js` lalu isi nilai yang tadi disalin:
+* **Frontend:** HTML, CSS, JavaScript (Vanilla & Responsive Layout)
+* **Penyimpanan & Sinkronisasi:** Dukungan penyimpanan lokal browser (`localStorage`) dan skema basis data **Supabase** (`supabase_schema.sql`)
+* **Progressive Web App (PWA):** `manifest.json` dan Service Worker (`sw.js`) untuk akses cepat dan ikon aplikasi kustom
 
-```js
-window.SAN_CONFIG = {
-  SUPABASE_URL: 'https://xxxxx.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJ...atau_sb_publishable_...'
-};
-```
+## Struktur File Utama
 
-> **Catatan keamanan:** `anon` / `publishable` key memang aman digunakan di browser/GitHub Pages **selama Row Level Security (RLS) aktif** (sudah diatur di `supabase_schema.sql`). Jangan pernah membagikan `service_role` key.
+* `index.html` — Halaman utama aplikasi web
+* `config.js` — Konfigurasi koneksi layanan/aplikasi
+* `supabase_schema.sql` — Skema tabel database untuk Supabase
+* `manifest.json` & `sw.js` — Konfigurasi instalasi dan caching PWA
+* `favicon.svg`, `icon-192.png`, `icon-512.png` — Aset ikon aplikasi
+* `Pre Launch/` — Arsip versi pengembangan awal sebelum rilis utama
 
-### Langkah 3 — Upload ke GitHub & Aktifkan GitHub Pages
-1. Buat repository baru di [github.com](https://github.com) lalu upload semua file utama (`index.html`, `config.js`, `supabase_schema.sql`, `README.md`, `.gitignore`).
-2. Di repository GitHub, buka **Settings → Pages**.
-3. Pada **Source**, pilih **Deploy from a branch** → Branch **`main`**, folder **`/ (root)`** → **Save**.
-4. Tunggu 1–2 menit; website Anda akan online gratis dengan HTTPS di:
-   `https://<username>.github.io/<nama-repo>/`
+## Cara Menggunakan & Menjalankan secara Lokal
 
-### Langkah 4 — Hubungkan URL GitHub Pages ke Supabase
-1. Kembali ke dashboard Supabase → **Authentication → URL Configuration**.
-2. Isi **Site URL** dengan URL GitHub Pages Anda:
-   `https://<username>.github.io/<nama-repo>/`
-3. Tambahkan URL yang sama ke **Redirect URLs** → **Save**.
+Aplikasi ini dapat langsung digunakan tanpa instalasi melalui [Live Demo di GitHub Pages](https://sanurwidhastama.github.io/Personal-Financial-Suite/). Jika ingin menjalankannya secara lokal:
 
-Sekarang website bisa dibuka dari HP, laptop, dan digunakan oleh siapa saja dengan akun & data masing-masing yang terisolasi aman.
+1. **Unduh atau clone repositori:**
+   ```bash
+   git clone [https://github.com/sanurwidhastama/personal-financial-suite.git](https://github.com/sanurwidhastama/personal-financial-suite.git)
 
----
 
-## Alternatif Opsional: Backend Lokal (`server.py`)
-Jika suatu saat ingin menjalankan backend sendiri tanpa Supabase (membutuhkan Python 3):
-```bash
-python server.py
-```
-File `data/san_solutions.db` sudah otomatis di-ignore di `.gitignore` agar data pengguna tidak ikut terunggah ke repository publik.
+## Riwayat Pembaruan (Changelog)
+
+### v1.0.0 — Desember 2026
+* Rilis publik pertama **SAN SOLUTIONS — Personal Financial Suite (PFS)** melalui GitHub Pages.
+* Dukungan PWA (`manifest.json` dan `sw.js`) agar bisa dipasang di layar utama perangkat.
+* Fitur lengkap tab **Spending**, **Expenditure** (Mode Cepat & Mode Rincian), dan **Dashboard**.
+* Integrasi skema database **Supabase** (`supabase_schema.sql`) serta dukungan `localStorage`.
+
+
+   Dikembangkan oleh Sanur Widhastama — Instagram (@sanurkang)
