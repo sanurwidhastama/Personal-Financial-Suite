@@ -2153,6 +2153,9 @@
                 <button type="button" data-ex-filter="has-expense"
                   class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Ada
                   Pengeluaran</button>
+                <button type="button" data-ex-filter="has-note"
+                  class="ex-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition">Ada
+                  Catatan</button>
               </div>
               <span id="ex-days-count-badge"
                 class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300">31
@@ -3935,6 +3938,7 @@
             if (ex.filter === 'checked' && !data.checked) continue;
             if (ex.filter === 'unchecked' && data.checked) continue;
             if (ex.filter === 'has-expense' && items.length === 0) continue;
+            if (ex.filter === 'has-note' && !(data.note && data.note.trim())) continue;
             count++;
             const dObj = new Date(y, m, d);
             const total = items.reduce((s, it) => s + (Number(it.amount) || 0), 0);
