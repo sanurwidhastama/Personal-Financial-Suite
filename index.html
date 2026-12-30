@@ -592,6 +592,14 @@
       background: rgba(255, 255, 255, 0.15);
     }
 
+    /* Strip yang sedang aktif (mode terang & mode gelap) */
+    .step-bar.is-active,
+    html.dark .step-bar.is-active {
+      width: 48px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+    }
+
     /* Animasi Radar Alokasi Budget */
     .radar-line {
       stroke-dasharray: 1;
