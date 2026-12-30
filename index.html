@@ -572,6 +572,10 @@
         <!-- Menu Navigasi Tengah (DASHBOARD, SPENDING, EXPENDITURE) -->
         <nav
           class="order-last sm:order-none flex items-center justify-center w-full sm:w-auto gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.07]">
+          <button type="button" id="nav-home"
+            class="nav-tab-btn flex-1 sm:flex-none justify-center text-center px-2 sm:px-5 py-2 text-[11px] sm:text-sm font-semibold rounded-xl transition">
+            <span>HOME</span>
+          </button>
           <button type="button" id="nav-dashboard"
             class="nav-tab-btn flex-1 sm:flex-none justify-center text-center px-2 sm:px-5 py-2 text-[11px] sm:text-sm font-bold rounded-xl transition flex items-center gap-1.5">
             <span>DASHBOARD</span>
@@ -4084,6 +4088,7 @@
             if (target) switchTab(target);
           });
         });
+        document.getElementById('nav-home')?.addEventListener('click', () => switchTab('home'));
         document.getElementById('nav-dashboard')?.addEventListener('click', () => switchTab('dashboard'));
         document.getElementById('nav-spending')?.addEventListener('click', () => switchTab('spending'));
         document.getElementById('nav-expenditure')?.addEventListener('click', () => switchTab('expenditure'));
