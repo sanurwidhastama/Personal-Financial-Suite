@@ -41,6 +41,10 @@
   <!-- Supabase SDK & Konfigurasi (untuk GitHub Pages / Cloud Sync) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
+    rel="stylesheet">
   <style>
     .logo-shine-mask {
       position: relative;
@@ -527,6 +531,89 @@
       .tab-enter-up>* {
         animation: none !important;
       }
+    }
+
+    /* === SAN SOLUTIONS: SCROLL SPOTLIGHT & STICKY STEPS === */
+    /* Grid background adaptif */
+    /* Grid background adaptif & diam saat di-scroll */
+    .san-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-attachment: fixed;
+    }
+
+    html.dark .san-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-attachment: fixed;
+    }
+
+    /* Spotlight aktif adaptif */
+    /* List Fitur Spotlight (redup/transparan -> nyala pas aktif) */
+    .spotlight-item {
+      opacity: 0.25;
+      filter: blur(1.5px);
+      transform: translateX(-8px);
+      transition: opacity 0.45s ease,
+        filter 0.45s ease,
+        transform 0.45s ease,
+        border-color 0.45s ease,
+        background-color 0.45s ease;
+    }
+
+    .spotlight-item.is-active {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+      border-color: rgba(99, 102, 241, 0.45);
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.10), rgba(255, 255, 255, 0.9));
+      box-shadow: 0 12px 30px -12px rgba(99, 102, 241, 0.18);
+    }
+
+    html.dark .spotlight-item.is-active {
+      border-color: rgba(139, 92, 246, 0.5);
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.10), rgba(139, 92, 246, 0.02));
+      box-shadow: none;
+    }
+
+    /* Indikator step bar adaptif */
+    .step-bar {
+      height: 3px;
+      width: 28px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.15);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark .step-bar {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Animasi Radar Alokasi Budget */
+    .radar-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .radar-line.is-visible {
+      stroke-dashoffset: 0;
+    }
+
+    .radar-node {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .radar-node.is-visible {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
     }
   </style>
 </head>
@@ -1039,8 +1126,245 @@
         </button>
       </div>
 
+      <!-- === SECTION: SPOTLIGHT FEATURES & STICKY STEPS === -->
+      <div
+        class="relative mt-16 pt-16 pb-16 border-t border-white/[0.06] san-grid-bg overflow-clip rounded-3xl px-4 sm:px-8">
+        <!-- Cahaya lembut di background -->
+        <div
+          class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[240px] bg-indigo-600/20 blur-[110px] rounded-full">
+        </div>
+
+        <!-- === BAGIAN A: PINNED SPOTLIGHT FEATURES (MENGUNCI DI LAYAR) === -->
+        <div id="san-spotlight-track" class="relative max-w-6xl mx-auto z-10 mb-8" style="height: 320vh;">
+          <div class="sticky top-0 h-screen flex flex-col justify-center space-y-6">
+            <div class="text-center space-y-2 san-reveal">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm px-4 py-1.5 font-bold tracking-widest uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                Fitur Unggulan
+              </span>
+              <h2
+                class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Semua yang Kamu Butuhkan,
+                <span
+                  class="block mt-1 pb-2 pr-1 italic font-medium bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 bg-clip-text text-transparent"
+                  style="font-family: 'Playfair Display', Georgia, serif;">
+                  Dalam Satu Layar
+                </span>
+              </h2>
+            </div>
+
+            <div class="space-y-5 pt-2" id="san-spotlight-list">
+              <div
+                class="spotlight-item is-active rounded-2xl p-7 sm:p-9 border border-slate-200 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">Kalkulator
+                    Proyeksi Bulanan</h3>
+                  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">Hitung estimasi kebutuhan 1
+                    bulan penuh dari pos
+                    harian, mingguan, dan tagihan 1× bayar.</p>
+                </div>
+                <span class="text-sm tracking-wider font-bold text-indigo-400 shrink-0">SPENDING</span>
+              </div>
+
+              <div
+                class="spotlight-item rounded-2xl p-7 sm:p-9 border border-slate-200 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">Kalender &
+                    Checklist Harian</h3>
+                  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">Catat pengeluaran per tanggal
+                    dengan indikator
+                    warna
+                    kategori dan progres ceklis.</p>
+                </div>
+                <span class="text-sm tracking-wider font-bold text-violet-400 shrink-0">EXPENDITURE</span>
+              </div>
+
+              <div
+                class="spotlight-item rounded-2xl p-7 sm:p-9 border border-slate-200 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">Filter Pintar &
+                    Catatan Harian</h3>
+                  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">Saring hari berdasarkan status
+                    ceklis, ada
+                    pengeluaran, atau khusus tanggal yang Ada Catatan.</p>
+                </div>
+                <span class="text-sm tracking-wider font-bold text-fuchsia-400 shrink-0">FILTER</span>
+              </div>
+
+              <div
+                class="spotlight-item rounded-2xl p-7 sm:p-9 border border-slate-200 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">Zona Aman &
+                    Tracking Tabungan</h3>
+                  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">Pantau batas aman harian,
+                    grafik perbandingan
+                    antar
+                    bulan, dan akumulasi surplus tabungan.</p>
+                </div>
+                <span class="text-sm tracking-wider font-bold text-emerald-400 shrink-0">DASHBOARD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- === BAGIAN B: PINNED STICKY STEPS (01 -> 02 -> 03 DIAM DI TEMPAT) === -->
+        <div id="san-pinned-track" class="relative max-w-6xl mx-auto" style="height: 300vh;">
+          <div class="sticky top-0 h-screen flex items-center justify-center">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+              <!-- Kiri: Angka Raksasa Diam di Tempat -->
+              <div class="lg:col-span-5 space-y-6 text-center">
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-indigo-400">Alur
+                  Penggunaan</span>
+                <div id="san-step-number"
+                  class="text-8xl sm:text-[110px] lg:text-[140px] font-black tracking-tighter bg-gradient-to-b from-slate-900 via-indigo-600 to-indigo-400/40 dark:from-white dark:via-indigo-200 dark:to-indigo-500/40 bg-clip-text text-transparent transition-all duration-300 leading-none">
+                  01
+                </div>
+                <p id="san-step-label"
+                  class="text-base sm:text-lg font-medium text-slate-600 dark:text-slate-400 transition-all duration-300">
+                  Atur Proyeksi & Limit Budget
+                </p>
+                <div class="flex items-center justify-center gap-2.5 pt-2">
+                  <div class="step-bar is-active" data-step-bar="0"></div>
+                  <div class="step-bar" data-step-bar="1"></div>
+                  <div class="step-bar" data-step-bar="2"></div>
+                </div>
+              </div>
+              <!-- Kanan: 3 Kartu Bertumpuk di Satu Posisi (Gelap -> Terang) -->
+              <div class="lg:col-span-7 relative min-h-[240px] flex items-center">
+                <!-- Kartu 01 -->
+                <div
+                  class="san-pinned-card absolute inset-x-0 rounded-3xl p-6 sm:p-8 border border-indigo-500/40 bg-white/95 dark:bg-[#0f111a]/90 shadow-xl shadow-slate-200/60 dark:shadow-none backdrop-blur-md space-y-3 transition-all duration-500"
+                  data-step-idx="0" data-step-num="01" data-step-title="Atur Proyeksi & Limit Budget"
+                  style="opacity: 1; transform: translateY(0) scale(1); filter: blur(0);">
+                  <div class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Langkah 01 • Spending</div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-900 dark:text-white">Rancang
+                    Kebutuhan 1 Bulan Penuh
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Masukkan pos rutin seperti makan, bensin, air galon, kost, dan tagihan. Klik tombol sinkron untuk
+                    menjadikan hasil proyeksi sebagai limit otomatis di tab Expenditure.
+                  </p>
+                </div>
+
+                <!-- Kartu 02 -->
+                <div
+                  class="san-pinned-card absolute inset-x-0 rounded-3xl p-6 sm:p-8 border border-violet-500/40 bg-white/95 dark:bg-[#0f111a]/90 shadow-xl shadow-slate-200/60 dark:shadow-none backdrop-blur-md space-y-3 transition-all duration-500 pointer-events-none"
+                  data-step-idx="1" data-step-num="02" data-step-title="Catat & Evaluasi Setiap Hari"
+                  style="opacity: 0; transform: translateY(24px) scale(0.97); filter: blur(6px);">
+                  <div class="text-xs font-bold text-violet-400 uppercase tracking-wider">Langkah 02 • Expenditure</div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-900 dark:text-white">Isi
+                    Transaksi & Catatan Harian
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Pilih tanggal di kalender atau langsung dari daftar harian. Gunakan tombol <strong
+                      class="text-slate-900 dark:text-white">Lompat ke Hari Ini</strong> dan filter <strong
+                      class="text-slate-900 dark:text-white">Ada
+                      Catatan</strong> untuk evaluasi cepat.
+                  </p>
+                </div>
+                <!-- Kartu 03 -->
+                <div
+                  class="san-pinned-card absolute inset-x-0 rounded-3xl p-6 sm:p-8 border border-emerald-500/40 bg-white/95 dark:bg-[#0f111a]/90 shadow-xl shadow-slate-200/60 dark:shadow-none backdrop-blur-md space-y-3 transition-all duration-500 pointer-events-none"
+                  data-step-idx="2" data-step-num="03" data-step-title="Pantau Surplus & Tabungan"
+                  style="opacity: 0; transform: translateY(24px) scale(0.97); filter: blur(6px);">
+                  <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Langkah 03 • Dashboard</div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Cek Performa & Dana Darurat
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Semua data langsung dirangkum dalam grafik kumulatif, indikator zona aman budget, dan grafik hijau
+                    tabungan supaya kamu tahu persis sisa uang yang aman digunakan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- === BAGIAN C: PINNED RADAR ALOKASI BUDGET === -->
+      <div id="san-allocation-track" class="relative max-w-6xl mx-auto z-10 mt-12" style="height: 220vh;">
+        <div class="sticky top-0 h-screen flex flex-col items-center justify-center space-y-6 px-4">
+          <div class="text-center space-y-2">
+            <span
+              class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              Simulasi Alokasi
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Distribusi Budget <span
+                class="italic font-medium bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 bg-clip-text text-transparent pb-1 pr-1"
+                style="font-family: 'Playfair Display', Georgia, serif;">Otomatis</span>
+            </h2>
+          </div>
+
+          <!-- Container Radar -->
+          <div class="relative w-full max-w-2xl aspect-square flex items-center justify-center">
+            <!-- Lingkaran Radar Latar -->
+            <div
+              class="absolute inset-0 rounded-full border border-indigo-500/15 dark:border-indigo-400/15 bg-indigo-500/[0.03] dark:bg-[radial-gradient(circle,rgba(99,102,241,0.16)_0%,rgba(15,17,26,0)_70%)]">
+            </div>
+            <div class="absolute inset-[16%] rounded-full border border-indigo-500/15 dark:border-indigo-400/15"></div>
+            <div class="absolute inset-[34%] rounded-full border border-indigo-500/20 dark:border-indigo-400/20"></div>
+
+            <!-- Crosshair tipis -->
+            <div class="absolute inset-x-0 top-1/2 h-px bg-slate-900/10 dark:bg-white/10"></div>
+            <div class="absolute inset-y-0 left-1/2 w-px bg-slate-900/10 dark:bg-white/10"></div>
+
+            <!-- Garis Cabang SVG (Animasi stroke saat scroll) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
+              <g id="san-radar-lines" stroke-width="1.5" fill="none">
+                <line class="radar-line text-indigo-500/70" stroke="currentColor" x1="200" y1="200" x2="105" y2="95"
+                  pathLength="1" />
+                <line class="radar-line text-violet-500/70" stroke="currentColor" x1="200" y1="200" x2="295" y2="105"
+                  pathLength="1" />
+                <line class="radar-line text-fuchsia-500/70" stroke="currentColor" x1="200" y1="200" x2="335" y2="205"
+                  pathLength="1" />
+                <line class="radar-line text-emerald-500/70" stroke="currentColor" x1="200" y1="200" x2="285" y2="305"
+                  pathLength="1" />
+                <line class="radar-line text-sky-500/70" stroke="currentColor" x1="200" y1="200" x2="115" y2="300"
+                  pathLength="1" />
+                <line class="radar-line text-amber-500/70" stroke="currentColor" x1="200" y1="200" x2="65" y2="195"
+                  pathLength="1" />
+              </g>
+            </svg>
+
+            <!-- Titik Pusat -->
+            <div
+              class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white dark:bg-[#0f111a] border border-indigo-500/50 shadow-[0_0_40px_rgba(99,102,241,0.35)] flex flex-col items-center justify-center text-center p-2">
+              <span
+                class="text-[9px] font-bold tracking-widest uppercase text-indigo-600 dark:text-indigo-400">Sumber</span>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">Total
+                Budget</span>
+            </div>
+
+            <!-- Label-label Pos Alokasi -->
+            <div
+              class="radar-node absolute top-[18%] left-[8%] sm:left-[12%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-indigo-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Makan & Minum <span class="text-indigo-600 dark:text-indigo-400 ml-1">30%</span>
+            </div>
+            <div
+              class="radar-node absolute top-[20%] right-[8%] sm:right-[10%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-violet-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Kost & Tagihan <span class="text-violet-600 dark:text-violet-400 ml-1">25%</span>
+            </div>
+            <div
+              class="radar-node absolute top-[48%] right-[2%] sm:right-[4%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-fuchsia-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Transportasi <span class="text-fuchsia-600 dark:text-fuchsia-400 ml-1">10%</span>
+            </div>
+            <div
+              class="radar-node absolute bottom-[18%] right-[10%] sm:right-[14%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-emerald-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Tabungan <span class="text-emerald-600 dark:text-emerald-400 ml-1">20%</span>
+            </div>
+            <div
+              class="radar-node absolute bottom-[19%] left-[10%] sm:left-[14%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-sky-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Dana Darurat <span class="text-sky-600 dark:text-sky-400 ml-1">10%</span>
+            </div>
+            <div
+              class="radar-node absolute top-[46%] left-[2%] sm:left-[4%] rounded-xl px-3 py-1.5 bg-white/95 dark:bg-[#0f111a]/95 border border-amber-500/40 shadow-sm text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white">
+              Cadangan <span class="text-amber-600 dark:text-amber-400 ml-1">5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- Footer Info -->
-      <div class="text-center py-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="text-center py-10 text-xs text-slate-500 dark:text-slate-400">
         Dirancang untuk digunakan siapa saja — <button type="button" id="home-footer-signup"
           class="font-semibold text-indigo-500 hover:underline">buat akun gratis</button> untuk menyimpan dan
         menyinkronkan data keuangan Anda dengan aman di berbagai perangkat.
@@ -1596,7 +1920,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-24 sm:space-y-32">
           <div id="sp-card-detail"
             class="elegant-card border border-slate-200 dark:border-[#1f273d] rounded-2xl p-5 space-y-4 transition-all duration-200">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4805,6 +5129,122 @@
         playSavingsRiseAnimation();
         updateAuthUI();
         checkAuthSession();
+        function initSanHomeAnimations() {
+          // 1. Reveal dari gelap/blur ke tajam
+          const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.san-reveal').forEach((el) => revealObs.observe(el));
+
+          const spotItems = Array.from(document.querySelectorAll('#san-spotlight-list .spotlight-item'));
+          const stepCards = Array.from(document.querySelectorAll('.san-step-card'));
+          const stepNumEl = document.getElementById('san-step-number');
+          const stepLabelEl = document.getElementById('san-step-label');
+          const stepBars = Array.from(document.querySelectorAll('.step-bar'));
+
+          let activeStepIdx = -1;
+
+          function updateScrollEffects() {
+            const viewMid = window.innerHeight * 0.48;
+            const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+
+            // 2. Pinned Spotlight List: kunci layar, nyalakan 1 per 1 sampai Zona Aman
+            const spotTrack = document.getElementById('san-spotlight-track');
+            if (spotTrack && spotItems.length) {
+              const rect = spotTrack.getBoundingClientRect();
+              const scrollable = spotTrack.offsetHeight - window.innerHeight;
+              const progress = Math.min(1, Math.max(0, -rect.top / (scrollable || 1)));
+              const activeSpotIdx = Math.min(spotItems.length - 1, Math.floor(progress * spotItems.length));
+
+              spotItems.forEach((item, i) => {
+                item.classList.toggle('is-active', i === activeSpotIdx);
+              });
+            }
+            // 3. Pinned Sticky Steps (01 -> 02 -> 03 diam di tempat, muncul gelap -> terang)
+            const track = document.getElementById('san-pinned-track');
+            const pinnedCards = Array.from(document.querySelectorAll('.san-pinned-card'));
+
+            if (track && pinnedCards.length && stepNumEl) {
+              const rect = track.getBoundingClientRect();
+              const scrollable = track.offsetHeight - window.innerHeight;
+              const progress = Math.min(1, Math.max(0, -rect.top / (scrollable || 1)));
+
+              let targetIdx = 0;
+              if (progress >= 0.66) targetIdx = 2;
+              else if (progress >= 0.33) targetIdx = 1;
+              else targetIdx = 0;
+
+              if (targetIdx !== activeStepIdx) {
+                activeStepIdx = targetIdx;
+                const activeCard = pinnedCards[targetIdx];
+
+                // Ganti angka & label kiri
+                stepNumEl.style.opacity = '0';
+                setTimeout(() => {
+                  stepNumEl.textContent = activeCard.dataset.stepNum;
+                  if (stepLabelEl) stepLabelEl.textContent = activeCard.dataset.stepTitle;
+                  stepNumEl.style.opacity = '1';
+                }, 120);
+
+                // Ganti garis indikator
+                stepBars.forEach((bar) => {
+                  bar.classList.toggle('is-active', Number(bar.dataset.stepBar) === targetIdx);
+                });
+
+                // Munculkan kartu aktif dari gelap ke terang, redupkan yang lain
+                pinnedCards.forEach((card, i) => {
+                  if (i === targetIdx) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0) scale(1)';
+                    card.style.filter = 'blur(0)';
+                    card.style.pointerEvents = 'auto';
+                  } else {
+                    card.style.opacity = '0';
+                    card.style.transform = i < targetIdx ? 'translateY(-24px) scale(0.97)' : 'translateY(24px) scale(0.97)';
+                    card.style.filter = 'blur(6px)';
+                    card.style.pointerEvents = 'none';
+                  }
+                });
+              }
+            } // <-- penutup if (track && pinnedCards.length && stepNumEl)
+
+            // 4. Radar Alokasi Budget
+            const allocTrack = document.getElementById('san-allocation-track');
+            const radarLines = Array.from(document.querySelectorAll('.radar-line'));
+            const radarNodes = Array.from(document.querySelectorAll('.radar-node'));
+
+            if (allocTrack && radarNodes.length) {
+              const rect = allocTrack.getBoundingClientRect();
+              const scrollable = allocTrack.offsetHeight - window.innerHeight;
+              const progress = Math.min(1, Math.max(0, -rect.top / (scrollable || 1)));
+
+              radarNodes.forEach((node, i) => {
+                const threshold = (i + 0.3) / (radarNodes.length + 0.5);
+                const show = progress >= threshold;
+                node.classList.toggle('is-visible', show);
+                if (radarLines[i]) radarLines[i].classList.toggle('is-visible', show);
+              });
+            }
+
+          } // <-- penutup function updateScrollEffects()
+
+          let ticking = false;
+          window.addEventListener('scroll', () => {
+            if (!ticking) {
+              window.requestAnimationFrame(() => {
+                updateScrollEffects();
+                ticking = false;
+              });
+              ticking = true;
+            }
+          }, { passive: true });
+
+          updateScrollEffects();
+        }
+
+        initSanHomeAnimations();
       })();
   </script>
   <script>
